@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: kotlin-event-processor
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/fleet_db}
+    username: ${SPRING_DATASOURCE_USERNAME:fleet_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:fleet_local_password}
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics
+
+app:
+  outbox:
+    enabled: ${APP_OUTBOX_ENABLED:true}
+    poll-interval-ms: 2000
+    max-attempts: 3
+  rabbitmq:
+    exchange: fleet.events.exchange
+    queue: fleet.events.queue
+    routing-key: fleet.event
+    dlx: fleet.events.dlx
+    dlq: fleet.events.dlq
